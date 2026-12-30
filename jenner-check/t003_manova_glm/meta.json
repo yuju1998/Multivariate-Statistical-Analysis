@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_manova_glm",
+  "source_file": "MANOVA-multiple_linear_reg.sas",
+  "source_blob_sha": "0806a7760a712ad44e074f92ae0bc476a7a75177",
+  "source_commit": "11814ee467ea235668e57704b93362f926e7f0f3",
+  "notes": "PROC GLM with MANOVA statement; infile path replaced by inline datalines from the repo CSV (100 rows), ODS PDF path dropped"
+}

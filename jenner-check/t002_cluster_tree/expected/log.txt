@@ -1,0 +1,74 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data cluster;
+5          infile datalines dsd;
+6          input x1-x7 id;
+7          datalines;
+50         ;
+51
+
+NOTE: The data set WORK.CLUSTER has 42 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         PROC CLUSTER DATA=cluster S STANDARD METHOD=AVERAGE
+53          RMSSTD RSQUARE OUTTREE=TREE;
+54         VAR x1-x7;
+55         ID id;
+56         RUN;
+NOTE: PROC CLUSTER: 7 variables clustered using Average method
+NOTE: The data set WORK.TREE has 83 observations and 18 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+57         PROC PLOT DATA=TREE;
+58         PLOT _SPRSQ_*_NCL_='*' _RSQ_*_NCL_='@'/ Overlay HAXIS=0 TO 16 BY 2;
+59         RUN;
+60         PROC TREE DATA=TREE OUT=TREEOUT NCLUSTERS=6;
+NOTE: PROC PLOT produced 1 plot(s) from 83 observations.
+NOTE: PROCEDURE PLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         COPY x1-x7;
+62         ID id;
+63         RUN;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         PROC SORT DATA=TREEOUT; BY CLUSTER;
+65         PROC PRINT DATA=TREEOUT;
+NOTE: There were 42 observations read from the data set WORK.TREEOUT.
+NOTE: The data set WORK.TREEOUT has 42 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         var id CLUSTER;
+67         PROC means data=TREEOUT;
+
+NOTE: There were 42 observations read from the data set WORK.TREEOUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68         VAR x1-x7;
+69         By cluster;
+70         RUN;
+NOTE: There were 42 observations read from the data set WORK.TREEOUT.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

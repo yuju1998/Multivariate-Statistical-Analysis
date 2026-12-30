@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_factor_pca",
+  "source_file": "Factor-PCA-Cluster.sas",
+  "source_blob_sha": "638ff0c82af5f19f5b1884ed7c3085d82e496144",
+  "source_commit": "11814ee467ea235668e57704b93362f926e7f0f3",
+  "notes": "PROC PRINCOMP and PROC FACTOR (prinit and ml) steps; infile path replaced by inline datalines from the repo CSV (42 rows), ODS PDF paths dropped"
+}

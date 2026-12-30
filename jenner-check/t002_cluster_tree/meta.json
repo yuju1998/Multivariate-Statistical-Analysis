@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cluster_tree",
+  "source_file": "Factor-PCA-Cluster.sas",
+  "source_blob_sha": "638ff0c82af5f19f5b1884ed7c3085d82e496144",
+  "source_commit": "11814ee467ea235668e57704b93362f926e7f0f3",
+  "notes": "PROC CLUSTER/PLOT/TREE/MEANS pipeline; infile path replaced by inline datalines from the repo CSV, ODS PDF path dropped"
+}

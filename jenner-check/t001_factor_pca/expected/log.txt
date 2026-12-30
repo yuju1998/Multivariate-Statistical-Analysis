@@ -1,0 +1,111 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data survey;
+5          infile datalines dsd;
+6          input x1-x7;
+7          datalines;
+50         ;
+51
+
+NOTE: The data set WORK.SURVEY has 42 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         proc print data=survey;
+53         run;
+
+NOTE: There were 42 observations read from the data set WORK.SURVEY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc princomp data=survey out=pc;
+56         var x1-x7;
+57         proc print;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=2.698648  Proportion=0.3855  Cumulative=0.3855
+NOTE:   Prin2: Eigenvalue=1.971639  Proportion=0.2817  Cumulative=0.6672
+NOTE:   Prin3: Eigenvalue=0.947158  Proportion=0.1353  Cumulative=0.8025
+NOTE:   Prin4: Eigenvalue=0.618202  Proportion=0.0883  Cumulative=0.8908
+NOTE:   Prin5: Eigenvalue=0.411266  Proportion=0.0588  Cumulative=0.9496
+NOTE:   Prin6: Eigenvalue=0.216042  Proportion=0.0309  Cumulative=0.9804
+NOTE:   Prin7: Eigenvalue=0.137045  Proportion=0.0196  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7
+NOTE:   x1              0.523739    0.031800   -0.172328    0.093523    0.638979   -0.480218   -0.217576
+NOTE:   x2              0.498277   -0.153514   -0.094940    0.178148   -0.739919   -0.373540   -0.019788
+NOTE:   x3              0.532254   -0.059904   -0.309203    0.101569    0.043219    0.777518   -0.028139
+NOTE:   x4              0.123959    0.604908    0.423698   -0.018037   -0.143058    0.117532   -0.636079
+NOTE:   x5              0.362858   -0.207654    0.455600   -0.760297    0.029830    0.021526    0.195544
+NOTE:   x6              0.200364    0.629402    0.138806    0.190116    0.030573   -0.034254    0.711469
+NOTE:   x7              0.083342   -0.408232    0.677735    0.578515    0.141661    0.099363    0.049555
+NOTE: Number of Observations: 42
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.PC has 42 observations and 14 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+58         var x1-x7 prin1-prin3;
+59         run;
+
+NOTE: There were 42 observations read from the data set WORK.PC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         proc princomp data=survey;
+62         var x1-x7;
+63         run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=2.698648  Proportion=0.3855  Cumulative=0.3855
+NOTE:   Prin2: Eigenvalue=1.971639  Proportion=0.2817  Cumulative=0.6672
+NOTE:   Prin3: Eigenvalue=0.947158  Proportion=0.1353  Cumulative=0.8025
+NOTE:   Prin4: Eigenvalue=0.618202  Proportion=0.0883  Cumulative=0.8908
+NOTE:   Prin5: Eigenvalue=0.411266  Proportion=0.0588  Cumulative=0.9496
+NOTE:   Prin6: Eigenvalue=0.216042  Proportion=0.0309  Cumulative=0.9804
+NOTE:   Prin7: Eigenvalue=0.137045  Proportion=0.0196  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7
+NOTE:   x1              0.523739    0.031800   -0.172328    0.093523    0.638979   -0.480218   -0.217576
+NOTE:   x2              0.498277   -0.153514   -0.094940    0.178148   -0.739919   -0.373540   -0.019788
+NOTE:   x3              0.532254   -0.059904   -0.309203    0.101569    0.043219    0.777518   -0.028139
+NOTE:   x4              0.123959    0.604908    0.423698   -0.018037   -0.143058    0.117532   -0.636079
+NOTE:   x5              0.362858   -0.207654    0.455600   -0.760297    0.029830    0.021526    0.195544
+NOTE:   x6              0.200364    0.629402    0.138806    0.190116    0.030573   -0.034254    0.711469
+NOTE:   x7              0.083342   -0.408232    0.677735    0.578515    0.141661    0.099363    0.049555
+NOTE: Number of Observations: 42
+NOTE: Analysis based on Correlation Matrix
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+64         proc factor res
+65         method=prinit heywood nfact=3 rotate=varimax scree preplot plot;
+66         var x1-x7;
+67         run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc factor res data=survey  score
+70         method=ml heywood nfact=2 rotate=varimax preplot plot;
+71         var x1-x7;
+72         run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
